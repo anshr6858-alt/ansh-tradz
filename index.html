@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>ANSH TRADZ</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ANSH TRADZ">
+<meta name="theme-color" content="#0a0e18">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Orbitron:wght@600;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0e18;--cd:#121a2b;--bd:#223049;--tx:#eef2f8;--mu:#8b9ab3;--ac:#f5b301;--up:#22c55e;--dn:#ef4444;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+:root[data-l]{color-scheme:light;--bg:#f2f4f8;--cd:#fff;--bd:#d5dbe6;--tx:#101828;--mu:#5b6678}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--tx);font:600 15px Rajdhani,-apple-system,Segoe UI,Roboto,"Noto Sans Devanagari",sans-serif;padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+header{padding:16px 14px 10px;text-align:center;position:relative;background:radial-gradient(120% 90% at 50% 0,color-mix(in srgb,var(--ac) 22%,transparent),transparent 70%)}
+.brand{font:900 30px Cinzel,Georgia,serif;letter-spacing:.14em;background:linear-gradient(100deg,var(--ac) 20%,#fff 45%,var(--ac) 70%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rv 2.2s cubic-bezier(.2,.8,.2,1) both,sh 4s linear 2.2s infinite;filter:drop-shadow(0 2px 10px color-mix(in srgb,var(--ac) 55%,transparent))}
+@keyframes sh{to{background-position:-220% 0}}
+@keyframes rv{from{opacity:0;letter-spacing:.75em;transform:scale(1.18)}to{opacity:1;letter-spacing:.14em;transform:none}}
+@keyframes tg{from{opacity:0;letter-spacing:1.1em}to{opacity:1;letter-spacing:.5em}}
+@keyframes ln{from{width:0;opacity:0}to{width:62%;opacity:1}}
+@keyframes fu{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes gl{50%{text-shadow:0 0 18px currentColor}}
+.ln{height:2px;width:62%;margin:8px auto 0;background:linear-gradient(90deg,transparent,var(--ac),transparent);animation:ln 2s ease .5s both}
+.tab.on .card{animation:fu .55s ease both}.tab.on .card:nth-child(2){animation-delay:.08s}.tab.on .card:nth-child(3){animation-delay:.16s}
+.sig.up,.sig.dn{animation:gl 2s ease-in-out infinite}
+.sig{font-size:30px}
+.tag{font:600 10px Orbitron,sans-serif;letter-spacing:.5em;color:var(--mu);margin-top:8px;animation:tg 2.4s ease .8s both}
+#thBtn{position:absolute;right:12px;top:calc(14px);background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:7px 10px;font-size:16px;color:var(--tx)}
+main{max-width:640px;margin:0 auto;padding:0 12px}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:16px;padding:12px;margin-top:12px}
+h3{font:700 13px Cinzel,Georgia,serif;margin-bottom:10px;color:var(--ac);letter-spacing:.14em;text-transform:uppercase}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+label{font-size:11px;color:var(--mu);display:block;margin-bottom:3px}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--bd);color:var(--tx);border-radius:10px;padding:9px;font:inherit;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ac)}
+button{font:inherit;cursor:pointer;border:0}
+.b{background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 60%,#fff));color:#111;font-weight:700;border-radius:10px;padding:10px 12px}
+.g{background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:8px 10px}
+.g.on{border-color:var(--ac);color:var(--ac)}
+.buy{background:var(--up);color:#fff}.sell{background:var(--dn);color:#fff}
+.up{color:var(--up)}.dn{color:var(--dn)}.mu{color:var(--mu)}
+canvas{width:100%;height:260px;display:block;border-radius:12px;background:var(--bg)}
+.pr{font:800 24px Orbitron,ui-monospace,monospace;letter-spacing:.03em;text-shadow:0 0 14px color-mix(in srgb,var(--ac) 45%,transparent)}
+.bdg{font-size:10px;padding:2px 7px;border-radius:99px;border:1px solid var(--bd)}
+.sig{font:900 26px Cinzel,Georgia,serif;letter-spacing:.08em}
+ul{padding-left:18px;line-height:1.7}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:6px}.kv div{background:var(--bg);border-radius:10px;padding:8px}.kv b{display:block;font:700 14px Orbitron,sans-serif;margin-top:3px}
+.it{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--bd);font-size:12px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--cd);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px);z-index:9}
+nav button{flex:1;background:none;color:var(--mu);padding:9px 0 7px;font-size:10px}nav button svg{width:23px;height:23px;display:block;margin:0 auto 3px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}nav button:active svg{transform:scale(.8)}nav button.on svg{filter:drop-shadow(0 0 6px var(--ac));animation:pop .5s cubic-bezier(.3,1.6,.5,1)}@keyframes pop{0%{transform:scale(.55) translateY(5px)}100%{transform:none}}.nb{position:absolute;top:0;left:0;width:25%;height:3px;background:linear-gradient(90deg,transparent,var(--ac),transparent);box-shadow:0 0 14px 2px var(--ac);transition:transform .45s cubic-bezier(.2,.9,.3,1)}
+nav button.on{color:var(--ac);background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 20%,transparent),transparent 75%)}
+.tab{display:none}.tab.on{display:block}
+#thp{display:none}#thp.on{display:block}
+.sw{width:34px;height:34px;border-radius:50%;border:2px solid var(--bd);flex:none}
+small{color:var(--mu);font-size:11px}
+.pb{border-radius:14px;padding:12px;text-align:center;margin:8px 0;border:1px solid var(--bd);color:var(--mu)}
+.pb.bu{background:color-mix(in srgb,var(--up) 15%,transparent);border-color:var(--up);color:var(--up)}
+.pb.se{background:color-mix(in srgb,var(--dn) 15%,transparent);border-color:var(--dn);color:var(--dn)}
+.pb .pt{font:900 22px Cinzel,Georgia,serif;letter-spacing:.1em}
+.sc{display:flex;gap:10px;align-items:center;border-radius:12px;padding:10px;margin-top:8px;background:var(--bg);border-left:4px solid var(--c)}
+.sc i{font:800 13px Orbitron,sans-serif;font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--c);color:#111}
+.sc b{font:800 20px Orbitron,sans-serif;color:var(--c);display:block;margin:2px 0}.sc small{letter-spacing:.06em}.sc span{font-size:13px;color:var(--mu);line-height:1.3}
+.sc.e{--c:var(--ac)}.sc.l{--c:var(--dn)}.sc.t{--c:var(--up)}
+</style>
+</head>
+<body>
+<header>
+  <button id="thBtn" onclick="document.getElementById('thp').classList.toggle('on')" aria-label="Theme"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.5-1.9-.3-1 .4-2.1 1.5-2.1H17a4 4 0 0 0 4-4c0-5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/></svg></button>
+  <div class="brand">ANSH TRADZ</div>
+  <div class="ln"></div><div class="tag">ANALYZE · PRACTICE · GROW</div>
+</header>
+<main>
+<div id="thp" class="card">
+  <h3>Apna Colour Chuno</h3>
+  <div class="row" id="sws" style="flex-wrap:nowrap;overflow:auto"></div>
+  <div class="row" style="margin-top:10px"><div><label>Custom colour</label><input type="color" id="cc" style="padding:2px;height:38px"></div><div><label>Mode</label><button class="g" style="width:100%" onclick="toggleL()">Dark / Light</button></div></div>
+</div>
+
+<section id="t0" class="tab on">
+  <div class="card">
+    <div class="row"><div><label>Asset</label><select id="as" onchange="setAsset(this.value)"><option value="gold">Gold (XAUUSD)</option><option value="btc">Bitcoin (BTC)</option><option value="eth">Ethereum (ETH)</option></select></div>
+    <div><label>Timeframe</label><select id="tf" onchange="setTF(this.value)"><option value="5m">5 min</option><option value="15m" selected>15 min</option><option value="1h">1 Hour</option><option value="4h">4 Hour</option></select></div></div>
+    <div class="row" style="margin:10px 0"><div><div class="pr" id="pp">--</div></div><div style="text-align:right"><span class="bdg" id="fb">...</span> <button class="g" onclick="load()">↻</button></div></div>
+    <canvas id="cv"></canvas>
+    <small>Hara zone = profit, Laal zone = loss. ENTRY = yahan trade lo · STOP LOSS = yahan loss kato · TAKE PROFIT = yahan exit karo.</small>
+  </div>
+  <div class="card" id="an"></div>
+  <div class="card">
+    <h3>Risk & Lot Size</h3>
+    <div class="row"><div><label>Balance ($)</label><input id="bal" type="number" value="1000" oninput="saveS();renderAn()"></div><div><label>Risk %</label><input id="rk" type="number" value="1" step="0.5" oninput="saveS();renderAn()"></div><div><label>Reward (1:?)</label><input id="rr" type="number" value="2" step="0.5" oninput="saveS();renderAn()"></div></div>
+    <small>Beginner rule: ek trade mein balance ka 1–2% se zyada risk mat lo.</small>
+  </div>
+</section>
+
+<section id="t1" class="tab">
+  <div class="card">
+    <h3>Paper Trading (nakli paise, asli practice)</h3>
+    <div class="kv"><div>Balance<b id="pb">--</b></div><div>Equity<b id="pe">--</b></div></div>
+    <div class="row" style="margin-top:10px"><div><label>Lot / Units</label><input id="pl" type="number" step="0.01" value="0.1"></div><div><label>Stop Loss</label><input id="ps" type="number" step="any"></div><div><label>Take Profit</label><input id="pt" type="number" step="any"></div></div>
+    <div class="row" style="margin-top:10px"><button class="b buy" onclick="openPos(1)">BUY ▲</button><button class="b sell" onclick="openPos(-1)">SELL ▼</button></div>
+    <small>Price: <span id="pp2"></span> · SL/TP khali chhod sakte ho.</small>
+  </div>
+  <div class="card"><h3>Open Trades</h3><div id="po"></div></div>
+  <div class="card"><h3>Closed Trades</h3><div id="ph"></div><button class="g" style="margin-top:8px" onclick="resetP()">Reset Paper Account</button></div>
+</section>
+
+<section id="t2" class="tab">
+  <div class="card"><h3>Trade Journal</h3><div class="kv" id="js"></div></div>
+  <div class="card">
+    <h3>Naya Entry</h3>
+    <div class="row"><div><label>Asset</label><input id="ja" value="Gold"></div><div><label>Side</label><select id="jd"><option>BUY</option><option>SELL</option></select></div></div>
+    <div class="row" style="margin-top:8px"><div><label>Entry</label><input id="je" type="number" step="any"></div><div><label>Exit</label><input id="jx" type="number" step="any"></div><div><label>P&L ($)</label><input id="jp" type="number" step="any"></div></div>
+    <label style="margin-top:8px">Notes (kyun trade liya? kya seekha?)</label><textarea id="jn" rows="2"></textarea>
+    <button class="b" style="width:100%;margin-top:8px" onclick="addJ()">Save Entry</button>
+  </div>
+  <div class="card"><div id="jl"></div></div>
+</section>
+
+<section id="t3" class="tab">
+  <div class="card">
+    <h3>Backtest (pichle din test karo)</h3>
+    <div class="row"><div><label>Pichle kitne din</label><select id="bd"><option>1</option><option>3</option><option selected>7</option><option>14</option><option>30</option></select></div><div><label>&nbsp;</label><button class="b" style="width:100%" onclick="runBT()">Run Backtest</button></div></div>
+    <small>Asset aur timeframe Analyze tab wale lagenge. Rule wahi: signal aaya to trade, SL hit ya TP hit hone tak.</small>
+    <div id="bo" style="margin-top:10px"></div>
+  </div>
+</section>
+<p class="mu" style="text-align:center;font-size:10px;margin:16px 10px">Sirf seekhne ke liye. Ye financial advice nahi hai. Trading mein paisa doob sakta hai.</p>
+</main>
+<nav id="nv"></nav>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const mem={};
+const st={get(k,d){try{const v=localStorage.getItem(k);if(v)return JSON.parse(v)}catch(e){}return mem[k]??d},set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const AS={gold:{n:"Gold",s:"PAXGUSDT",b:3650,c:100,u:"lot",v:.0009},btc:{n:"Bitcoin",s:"BTCUSDT",b:95000,c:1,u:"units",v:.0018},eth:{n:"Ethereum",s:"ETHUSDT",b:3400,c:1,u:"units",v:.0022}};
+const TFM={"5m":5,"15m":15,"1h":60,"4h":240};
+let asset="gold",tf="15m",cs=[],price=0,live=false,A=null;
+let S=st.get("at_s",{bal:1000,rk:1,rr:2,ac:"#f5b301",l:0});
+let P=st.get("at_p",{bal:10000,pos:[],hist:[]});
+let J=st.get("at_j",[]);
+const saveS=()=>{S.bal=+$("bal").value||0;S.rk=+$("rk").value||0;S.rr=+$("rr").value||2;st.set("at_s",S)};
+const fp=n=>n>=1000?n.toLocaleString("en-US",{maximumFractionDigits:2}):(+n).toFixed(2);
+const fd=t=>new Date(t*1000).toLocaleString("en-IN",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});
+
+/* theme */
+const COLS=["#f5b301","#22c55e","#38bdf8","#f43f5e","#a855f7","#fb923c"];
+function setAc(c){S.ac=c;document.documentElement.style.setProperty("--ac",c);$("cc").value=c;st.set("at_s",S);draw()}
+function toggleL(){S.l=S.l?0:1;applyL();st.set("at_s",S);draw()}
+function applyL(){document.documentElement.toggleAttribute("data-l",!!S.l)}
+$("sws").innerHTML=COLS.map(c=>`<button class="sw" style="background:${c}" onclick="setAc('${c}')"></button>`).join("");
+$("cc").oninput=e=>setAc(e.target.value);
+
+/* nav */
+const IC={a:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/><circle cx="19" cy="8" r="1"/></svg>`,p:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7.5 15h9"/></svg>`,j:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22.5z"/><path d="M8 7h8M8 11h5"/></svg>`,b:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>`};
+const TABS=[[IC.a,"Analyze"],[IC.p,"Paper"],[IC.j,"Journal"],[IC.b,"Backtest"]];
+$("nv").innerHTML='<i class="nb" id="nb"></i>'+TABS.map((t,i)=>`<button onclick="show(${i})">${t[0]}${t[1]}</button>`).join("");
+function show(i){$("nb").style.transform=`translateX(${i*100}%)`;document.querySelectorAll(".tab").forEach((e,j)=>e.classList.toggle("on",i==j));document.querySelectorAll("nav button").forEach((e,j)=>e.classList.toggle("on",i==j));scrollTo(0,0);if(i==0)draw();if(i==1)renderP();if(i==2)renderJ()}
+
+/* data */
+function sim(n,m,b){const a=[];let p=b*(1+(Math.random()-.5)*.01);const v=AS[asset].v*Math.sqrt(m/15),bias=(Math.random()-.5)*v*.35,now=Math.floor(Date.now()/1000);
+  for(let i=n;i>0;i--){const o=p,c=o*(1+bias+(Math.random()-.5)*v*2),h=Math.max(o,c)*(1+Math.random()*v*.6),l=Math.min(o,c)*(1-Math.random()*v*.6);a.push({t:now-i*m*60,o,h,l,c});p=c}return a}
+async function getC(n){
+  try{const r=await fetch(`https://api.binance.com/api/v3/klines?symbol=${AS[asset].s}&interval=${tf}&limit=${n}`,{signal:AbortSignal.timeout(5000)});const d=await r.json();
+    if(Array.isArray(d)&&d.length>60)return{cs:d.map(k=>({t:k[0]/1000,o:+k[1],h:+k[2],l:+k[3],c:+k[4]})),live:true}}catch(e){}
+  return{cs:sim(n,TFM[tf],AS[asset].b),live:false}}
+async function load(){const b=$("fb");b.textContent="Loading...";const r=await getC(300);cs=r.cs;live=r.live;
+  b.textContent=live?"● LIVE":"SIMULATED";b.style.color=live?"var(--up)":"#38bdf8";price=cs[cs.length-1].c;refresh()}
+function setAsset(v){asset=v;load()}function setTF(v){tf=v;load()}
+function tick(){if(live||!cs.length)return;const l=cs[cs.length-1],v=AS[asset].v*.25;l.c*=1+(Math.random()-.5)*v*2;l.h=Math.max(l.h,l.c);l.l=Math.min(l.l,l.c);price=l.c;checkP();$("pp").textContent="$"+fp(price);$("pp2").textContent=fp(price);draw();if($("t1").classList.contains("on"))renderP()}
+let nt=0;setInterval(()=>{if(live){if(++nt%7==0)load()}else tick()},3000);
+function refresh(){$("pp").textContent="$"+fp(price);$("pp2").textContent=fp(price);A=analyze(cs);renderAn();draw();checkP()}
+
+/* indicators */
+function ema(a,p){const k=2/(p+1),o=[a[0]];for(let i=1;i<a.length;i++)o.push(a[i]*k+o[i-1]*(1-k));return o}
+function rsi(c,p=14){let g=0,l=0;for(let i=c.length-p;i<c.length;i++){const d=c[i]-c[i-1];d>0?g+=d:l-=d}return l==0?100:100-100/(1+g/l)}
+function atr(x,p=14){let s=0;for(let i=x.length-p;i<x.length;i++)s+=Math.max(x[i].h-x[i].l,Math.abs(x[i].h-x[i-1].c),Math.abs(x[i].l-x[i-1].c));return s/p}
+function analyze(x){
+  const c=x.map(k=>k.c),n=x.length,pr=c[n-1],e20=ema(c,20)[n-1],e50=ema(c,50)[n-1],r=rsi(c),a=atr(x);
+  const w=x.slice(-70),H=[],L=[];
+  for(let i=3;i<w.length-3;i++){let h=1,l=1;for(let j=1;j<=3;j++){if(w[i].h<=w[i-j].h||w[i].h<=w[i+j].h)h=0;if(w[i].l>=w[i-j].l||w[i].l>=w[i+j].l)l=0}if(h)H.push(w[i].h);if(l)L.push(w[i].l)}
+  let stc="Range (sideways)",ss=0;
+  if(H.length>1&&L.length>1){const hh=H[H.length-1]>H[H.length-2],hl=L[L.length-1]>L[L.length-2];if(hh&&hl){stc="Uptrend (Higher High + Higher Low)";ss=1}else if(!hh&&!hl){stc="Downtrend (Lower High + Lower Low)";ss=-1}}
+  let sc=0;const rs=[];
+  if(e20>e50){sc++;rs.push("EMA20 > EMA50 → short-term trend upar (bullish)")}else{sc--;rs.push("EMA20 < EMA50 → short-term trend neeche (bearish)")}
+  if(pr>e50){sc++;rs.push("Price EMA50 ke upar → buyers ka control")}else{sc--;rs.push("Price EMA50 ke neeche → sellers ka control")}
+  sc+=ss;rs.push("Structure: "+stc);
+  if(r>70){sc--;rs.push("RSI "+r.toFixed(0)+" → overbought, buy mein sambhal ke")}else if(r<30){sc++;rs.push("RSI "+r.toFixed(0)+" → oversold, bounce aa sakta hai")}else if(r>=50){sc++;rs.push("RSI "+r.toFixed(0)+" → momentum bullish")}else{sc--;rs.push("RSI "+r.toFixed(0)+" → momentum bearish")}
+  const sup=Math.min(...x.slice(-40).map(k=>k.l)),res=Math.max(...x.slice(-40).map(k=>k.h));
+  rs.push(`Support ≈ ${fp(sup)}, Resistance ≈ ${fp(res)} (pichli 40 candles)`);
+  return{sig:sc>=3?"BUY":sc<=-3?"SELL":"WAIT",sc,pr,a,stc,rs,sup,res,r,e20,e50}}
+function plan(a,rr){const d=a.sc>=0?1:-1,dist=1.5*a.a;return{d,e:a.pr,sl:a.pr-d*dist,tp:a.pr+d*dist*rr,dist}}
+
+function renderAn(){if(!A)return;saveS();const p=plan(A,S.rr),m=AS[asset],risk=S.bal*S.rk/100,lot=risk/(p.dist*m.c),cl=A.sig=="BUY"?"up":A.sig=="SELL"?"dn":"";
+  $("an").innerHTML=`<h3>Analysis</h3><div class="row"><div><div class="sig ${cl}">${A.sig=="WAIT"?"WAIT":A.sig+(A.sig=="BUY"?" ▲":" ▼")}</div><small>Score ${A.sc}/4 · RSI ${A.r.toFixed(0)}</small></div></div>
+  <p style="margin:8px 0 4px"><b>Logic:</b></p><ul>${A.rs.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>
+  <h3 style="margin-top:12px">Trade Plan</h3>
+  <div class="pb ${A.sig=="WAIT"?"w":p.d>0?"bu":"se"}"><div class="pt">${A.sig=="WAIT"?"ABHI ENTRY MAT LO":p.d>0?"BUY KARO":"SELL KARO"}</div><small>${A.sig=="WAIT"?"Signals mixed hain. Neeche sirf example plan hai ("+(p.d>0?"BUY":"SELL")+" side).":"Abhi price "+fp(p.e)+" hai"}</small></div>
+  <div class="sc e"><i>1</i><div><small>ENTRY · YAHAN TRADE LO</small><b>${fp(p.e)}</b><span>${p.d>0?"BUY":"SELL"} order isi price par lagao</span></div></div>
+  <div class="sc l"><i>2</i><div><small>STOP LOSS · YAHAN LOSS KATO</small><b>${fp(p.sl)}</b><span>Price ${p.d>0?"neeche":"upar"} aakar ${fp(p.sl)} chhue to trade band karo. Max loss: $${risk.toFixed(2)}</span></div></div>
+  <div class="sc t"><i>3</i><div><small>TAKE PROFIT · YAHAN EXIT KARO</small><b>${fp(p.tp)}</b><span>Price ${p.d>0?"upar":"neeche"} jakar ${fp(p.tp)} chhue to profit lekar nikal jao. Profit: $${(risk*S.rr).toFixed(2)}</span></div></div>
+  <div class="kv" style="margin-top:8px"><div>Lot Size<b>${lot.toFixed(m.u=="lot"?2:4)} ${m.u}</b></div><div>Risk : Reward<b>1 : ${S.rr}</b></div></div>
+  <small>Chart par hara zone = profit, laal zone = loss. SL = 1.5 × ATR. Gold: 1 lot = 100 oz.</small>
+  <button class="b" style="width:100%;margin-top:10px" onclick="toPaper()">Is plan ko Paper Trade karo</button>`}
+function toPaper(){const p=plan(A,S.rr),m=AS[asset];$("pl").value=Math.max(.01,S.bal*S.rk/100/(p.dist*m.c)).toFixed(m.u=="lot"?2:4);$("ps").value=p.sl.toFixed(2);$("pt").value=p.tp.toFixed(2);$("pl").dataset.d=p.d;show(1)}
+
+/* chart */
+function draw(){const cv=$("cv");if(!cv||!cs.length||!cv.offsetWidth)return;const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;const x=cv.getContext("2d");x.scale(d,d);
+  const W=r.width,H=r.height,v=cs.slice(-70),css=getComputedStyle(document.documentElement),ac=css.getPropertyValue("--ac"),mu=css.getPropertyValue("--mu"),up=css.getPropertyValue("--up"),dn=css.getPropertyValue("--dn");
+  const p=A?plan(A,S.rr):null;let hi=Math.max(...v.map(k=>k.h)),lo=Math.min(...v.map(k=>k.l));if(p){hi=Math.max(hi,p.tp,p.sl);lo=Math.min(lo,p.tp,p.sl)}
+  const pad=(hi-lo)*.06;hi+=pad;lo-=pad;const Y=q=>H-(q-lo)/(hi-lo)*H,cw=(W-50)/v.length;
+  x.font="10px sans-serif";x.fillStyle=mu;x.strokeStyle=mu;x.globalAlpha=1;
+  for(let i=0;i<5;i++){const q=lo+(hi-lo)*i/4;x.globalAlpha=.15;x.beginPath();x.moveTo(0,Y(q));x.lineTo(W-48,Y(q));x.stroke();x.globalAlpha=1;x.fillText(fp(q),W-46,Y(q)+3)}
+  v.forEach((k,i)=>{const cx=i*cw+cw/2,col=k.c>=k.o?up:dn;x.strokeStyle=x.fillStyle=col;x.beginPath();x.moveTo(cx,Y(k.h));x.lineTo(cx,Y(k.l));x.stroke();x.fillRect(cx-cw*.35,Y(Math.max(k.o,k.c)),cw*.7,Math.max(1,Math.abs(Y(k.o)-Y(k.c))))});
+  const cl=cs.map(k=>k.c);[[20,ac],[50,"#38bdf8"]].forEach(([n,c])=>{const e=ema(cl,n).slice(-70);x.strokeStyle=c;x.lineWidth=1.5;x.beginPath();e.forEach((q,i)=>i?x.lineTo(i*cw+cw/2,Y(q)):x.moveTo(cw/2,Y(q)));x.stroke()});x.lineWidth=1;
+  if(p){const ex=W-50;x.fillStyle=up;x.globalAlpha=.13;x.fillRect(0,Math.min(Y(p.e),Y(p.tp)),ex,Math.abs(Y(p.e)-Y(p.tp)));x.fillStyle=dn;x.fillRect(0,Math.min(Y(p.e),Y(p.sl)),ex,Math.abs(Y(p.e)-Y(p.sl)));x.globalAlpha=1;x.font="bold 10px sans-serif";[[p.e,ac,"ENTRY"],[p.sl,dn,"STOP LOSS"],[p.tp,up,"TAKE PROFIT"]].forEach(([q,c,t])=>{x.strokeStyle=c;x.lineWidth=1.5;x.setLineDash(t=="ENTRY"?[]:[5,4]);x.beginPath();x.moveTo(0,Y(q));x.lineTo(ex,Y(q));x.stroke();const z=t+" "+fp(q),w=x.measureText(z).width+10;x.fillStyle=c;x.fillRect(4,Y(q)-8,w,16);x.fillStyle="#111";x.fillText(z,9,Y(q)+3.5)});x.setLineDash([]);x.lineWidth=1}}
+addEventListener("resize",draw);
+
+/* paper */
+const eq=()=>P.bal+P.pos.reduce((s,q)=>s+(price-q.e)*q.d*q.l*AS[q.a].c,0);
+function openPos(d){const l=+$("pl").value;if(!l||!price)return;P.pos.push({a:asset,d,e:price,l,sl:+$("ps").value||0,tp:+$("pt").value||0,t:Date.now()/1000});st.set("at_p",P);renderP()}
+function closePos(i,why){const q=P.pos[i];if(!q)return;const x=price,pnl=(x-q.e)*q.d*q.l*AS[q.a].c;P.bal+=pnl;P.hist.unshift({...q,x,pnl,why});P.hist=P.hist.slice(0,50);P.pos.splice(i,1);
+  J.unshift({id:Date.now()+Math.random(),a:AS[q.a].n,d:q.d>0?"BUY":"SELL",e:q.e,x,p:pnl,n:"Paper trade ("+why+")",t:Date.now()/1000});st.set("at_j",J);st.set("at_p",P);renderP()}
+function checkP(){for(let i=P.pos.length-1;i>=0;i--){const q=P.pos[i];if(q.a!=asset)continue;if(q.sl&&(q.d>0?price<=q.sl:price>=q.sl))closePos(i,"SL");else if(q.tp&&(q.d>0?price>=q.tp:price<=q.tp))closePos(i,"TP")}}
+function resetP(){P={bal:10000,pos:[],hist:[]};st.set("at_p",P);renderP()}
+function renderP(){$("pb").textContent="$"+fp(P.bal);const e=eq();$("pe").textContent="$"+fp(e);$("pe").className=e>=P.bal?"up":"dn";
+  $("po").innerHTML=P.pos.length?P.pos.map((q,i)=>{const f=(price-q.e)*q.d*q.l*AS[q.a].c;return`<div class="it"><div><b class="${q.d>0?"up":"dn"}">${q.d>0?"BUY":"SELL"}</b> ${AS[q.a].n} ${q.l}<br><small>@ ${fp(q.e)} · SL ${q.sl||"-"} · TP ${q.tp||"-"}</small></div><div style="text-align:right"><b class="${f>=0?"up":"dn"}">${f>=0?"+":""}${f.toFixed(2)}</b><br><button class="g" onclick="closePos(${i},'Manual')">Close</button></div></div>`}).join(""):'<small>Koi open trade nahi.</small>';
+  $("ph").innerHTML=P.hist.length?P.hist.slice(0,10).map(q=>`<div class="it"><div>${q.d>0?"BUY":"SELL"} ${AS[q.a].n} · ${q.why}<br><small>${fp(q.e)} → ${fp(q.x)}</small></div><b class="${q.pnl>=0?"up":"dn"}">${q.pnl>=0?"+":""}${q.pnl.toFixed(2)}</b></div>`).join(""):'<small>Abhi tak koi closed trade nahi.</small>'}
+
+/* journal */
+function addJ(){J.unshift({id:Date.now(),a:$("ja").value||"-",d:$("jd").value,e:+$("je").value,x:+$("jx").value,p:+$("jp").value,n:$("jn").value,t:Date.now()/1000});st.set("at_j",J);["je","jx","jp","jn"].forEach(i=>$(i).value="");renderJ()}
+function delJ(id){J=J.filter(j=>j.id!=id);st.set("at_j",J);renderJ()}
+function renderJ(){const w=J.filter(j=>j.p>0).length,tot=J.reduce((s,j)=>s+j.p,0);
+  $("js").innerHTML=`<div>Trades<b>${J.length}</b></div><div>Win Rate<b>${J.length?(w/J.length*100).toFixed(0):0}%</b></div><div>Net P&L<b class="${tot>=0?"up":"dn"}">$${tot.toFixed(2)}</b></div><div>Wins / Losses<b>${w} / ${J.length-w}</b></div>`;
+  $("jl").innerHTML=J.length?J.map(j=>`<div class="it"><div><b class="${j.d=="BUY"?"up":"dn"}">${j.d}</b> ${esc(j.a)} <small>${fd(j.t)}</small><br><small>${j.e||"-"} → ${j.x||"-"}</small><br>${esc(j.n||"")}</div><div style="text-align:right"><b class="${j.p>=0?"up":"dn"}">${j.p>=0?"+":""}${(+j.p).toFixed(2)}</b><br><button class="g" onclick="delJ(${j.id})"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div></div>`).join(""):'<small>Journal khali hai. Upar se pehla trade add karo.</small>'}
+
+/* backtest */
+async function runBT(){const days=+$("bd").value,m=TFM[tf],need=Math.min(1000,Math.ceil(days*1440/m)+70);$("bo").innerHTML="<small>Running...</small>";
+  const r=await getC(need),x=r.cs,rr=S.rr,T=[];let i=60;
+  while(i<x.length-1){const a=analyze(x.slice(0,i+1));if(a.sig=="WAIT"){i++;continue}const d=a.sig=="BUY"?1:-1,dist=1.5*a.a,e=x[i].c,sl=e-d*dist,tp=e+d*dist*rr;let R=null,j=i+1;
+    for(;j<x.length;j++){const s=d>0?x[j].l<=sl:x[j].h>=sl,t=d>0?x[j].h>=tp:x[j].l<=tp;if(s){R=-1;break}if(t){R=rr;break}}
+    if(R===null)break;T.push({t:x[i].t,d,e,R});i=j+1}
+  const w=T.filter(q=>q.R>0).length,nr=T.reduce((s,q)=>s+q.R,0),usd=nr*S.bal*S.rk/100,cov=((x[x.length-1].t-x[60].t)/86400).toFixed(1);
+  $("bo").innerHTML=`<small>${r.live?"Asli data":"Simulated data (live feed yahan blocked hai)"} · ${cov} din test hue</small>
+  <div class="kv" style="margin-top:6px"><div>Trades<b>${T.length}</b></div><div>Win Rate<b>${T.length?(w/T.length*100).toFixed(0):0}%</b></div><div>Net R<b class="${nr>=0?"up":"dn"}">${nr.toFixed(1)}R</b></div><div>Net $ (${S.rk}% risk)<b class="${usd>=0?"up":"dn"}">$${usd.toFixed(2)}</b></div></div>`+
+  T.slice(-12).reverse().map(q=>`<div class="it"><div><b class="${q.d>0?"up":"dn"}">${q.d>0?"BUY":"SELL"}</b> @ ${fp(q.e)}<br><small>${fd(q.t)}</small></div><b class="${q.R>0?"up":"dn"}">${q.R>0?"+":""}${q.R}R</b></div>`).join("")}
+
+/* init */
+$("bal").value=S.bal;$("rk").value=S.rk;$("rr").value=S.rr;applyL();setAc(S.ac);show(0);load();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
